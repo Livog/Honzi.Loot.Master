@@ -3,7 +3,7 @@ local hv=LibStub("AceAddon-3.0"):GetAddon("HonziLoot",true)if not hv then return
 local c=LibStub("AceAddon-3.0"):GetAddon("HonziLootMaster")local kURL6AWD={}kURL6AWD.__index=kURL6AWD;c.Payouts=kURL6AWD
 local ggB="(([^%d%s%c%p]+)[,; \t]+(%d+[,.]?%d*))"local xlBAEaOH,Vim,sl,BX0wR=ipairs,pairs,math,setmetatable
 local p,iALU6aBB,WJrK8wUT=string,table,tonumber;local xOyLXXO,gKGYo,tL7n1b=GetNumGroupMembers,IsInRaid,UnitName
-local YhGykWh,F=AcceptTrade,MoneyInputFrame_SetCopper;local WRLHvLL1,cSubdH,qj=GetMoney,PlaySound,SendSystemMessage
+local YhGykWh,F,dIz=AcceptTrade,MoneyInputFrame_SetCopper,SetTradeMoney;local WRLHvLL1,cSubdH,qj=GetMoney,PlaySound,SendSystemMessage
 local function lOYAsSGG(BW,Z,MFx9)local cun8K=Z;if not MFx9 then
 cun8K=cun8K-1 end;if cun8K<=0 then return 0 end;return
 sl.min(sl.max(0,100-BW)/cun8K,100)end
@@ -161,7 +161,7 @@ local aVGV=self.cuts[LwPm4iO]if not aVGV or aVGV.paid then return end
 if aVGV.amount>0 then local Q=
 aVGV.amount*100*100;if WRLHvLL1()<Q then
 hv:NotifyLocal("You don't have enough gold to complete this payout",1,0,0)return end
-F(TradePlayerInputMoneyFrame,Q)if c:GetPref("AutoAcceptPayout",true)then
+F(TradePlayerInputMoneyFrame,Q);dIz(Q)if c:GetPref("AutoAcceptPayout",true)then
 C_Timer.After(0.75,function()YhGykWh()end)end end end
 function kURL6AWD:OnUIInfoMessage(IBZzN,y)
 if y==ERR_TRADE_CANCELLED then self.tradeTarget=nil elseif
